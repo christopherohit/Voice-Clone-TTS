@@ -12,6 +12,20 @@ An end-to-end text-to-speech (TTS) and voice cloning pipeline built on **StyleTT
 
 ---
 
+## Research Context & System Overview
+
+Developed as the speech synthesis and zero-shot voice-cloning component within my **Audio-Visual & Talking-Head Synthesis** research track (complementing [Hybrid-3DGS](https://github.com/christopherohit/Hybrid-3DGS) and [nerf_data_preprocessing](https://github.com/christopherohit/nerf_data_preprocessing)).
+
+| Component | Implementation | Role |
+| :--- | :--- | :--- |
+| **Speech Denoising** | Facebook DNS64 (`denoiser_audio/`, `model_denoiser/`) | Cleans noisy reference voice samples prior to speaker style extraction |
+| **G2P / Phonemizer** | `espeak-ng` | Converts target text into phoneme sequences |
+| **Acoustic Model** | StyleTTS (`bin/`, `src/LibriTTS/`) | Generates style-conditioned mel-spectrograms from reference speaker audio |
+| **Neural Vocoder** | HiFi-GAN (`hifi_gan/`) | Reconstructs high-fidelity `.wav` speech waveforms |
+| **Serving Interface** | FastAPI (`main_API.py` · `POST /CloneAudio`) + Docker | Supports both CPU and CUDA inference (`inference.py`, `main_program.py`) |
+
+---
+
 ## Pipeline Architecture
 
 ```mermaid
@@ -107,6 +121,14 @@ python inference.py
 ### Option 3: Quick Sample CLI (`main_program.py`) & Notebooks
 - **CLI**: Run `python main_program.py` and enter the target text and sample audio path.
 - **Notebooks**: Use `crawl_data.ipynb` for dataset preparation and `Inference_LibriTTS.ipynb` for interactive LibriTTS experiments.
+
+---
+
+## References
+
+- Li et al., *StyleTTS: A Style-Based Generative Model for Natural and Diverse Text-to-Speech Synthesis* (2022)
+- Kong et al., *HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis* (NeurIPS 2020)
+- Defossez et al., *Real Time Speech Enhancement in the Waveform Domain (DNS64)* (Interspeech 2020)
 
 ---
 
